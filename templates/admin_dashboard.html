@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <h2>Admin Panel</h2>
+
+<ol>
+    <li><a href="{% url 'add_category' %}">Add new category</a></li>
+    <li><a href="{% url 'movies' %}">Add/Delete movie</a></li>
+    <li><a href="{% url 'users' %}">View users</a></li>
+</ol> -->
+
+<h2>Admin Dashboard</h2>
+
+<p>Welcome {{ user.username }}</p>
+
+<ul>
+    <li><a href="/admin/">Django Admin</a></li>
+    <li><a href="/movies/">View Movies</a></li>
+    <li><a href="/accounts/logout/">Logout</a></li>
+</ul>
+
+
+</body>
+</html>

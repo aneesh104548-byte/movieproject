@@ -1,0 +1,124 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Manage Movies</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="Movie title">
+
+    <select name="category">
+        {% for cat in categories %}
+        <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+    </select>
+
+    <button>Add Movie</button>
+</form>
+
+<hr>
+
+<h3>Movies List</h3>
+
+<ul>
+    {% for movie in movies %}
+    <li>{{ movie.title }} - {{ movie.category }}</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .movies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 10px;
+        }
+
+        .card p {
+            margin: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h2>All Movies</h2>
+
+<div class="container">
+
+    <div class="movies">
+
+        {% for movie in movies %}
+
+        <div class="card">
+
+            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+
+            <h3>{{ movie.title }}</h3>
+
+            <p>{{ movie.category }}</p>
+
+            <p>{{ movie.release_date }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <h3>No movies added yet.</h3>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
